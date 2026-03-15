@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Customer Service &amp; Automation System</title>
+  <meta name="description" content="AI-Powered Customer Service & Service Automation System with intelligent chatbot, ticket management, and analytics.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ============ TOAST CONTAINER ============ -->
+  <div id="toast-container"></div>
+
+  <!-- ============ LOGIN / SIGNUP PAGE ============ -->
+  <div id="auth-page" class="auth-page">
+    <div class="auth-bg-shapes">
+      <div class="shape shape-1"></div>
+      <div class="shape shape-2"></div>
+      <div class="shape shape-3"></div>
+    </div>
+    <div class="auth-container">
+      <div class="auth-header">
+        <div class="auth-logo">
+          <svg viewBox="0 0 40 40" width="40" height="40"><circle cx="20" cy="20" r="18" fill="url(#logoGrad)" /><defs><linearGradient id="logoGrad" x1="0" y1="0" x2="40" y2="40"><stop offset="0%" stop-color="#6C63FF"/><stop offset="100%" stop-color="#3B82F6"/></linearGradient></defs><path d="M14 16h12M14 20h8M14 24h10" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>
+        </div>
+        <h1>AI Service Hub</h1>
+        <p class="auth-subtitle">Intelligent Customer Service & Automation</p>
+      </div>
+
+      <!-- Login Form -->
+      <form id="login-form" class="auth-form active" novalidate>
+        <h2>Welcome Back</h2>
+        <div class="form-group">
+          <label for="login-email">Email</label>
+          <input type="email" id="login-email" placeholder="you@example.com" required>
+          <span class="error-msg" id="login-email-error"></span>
+        </div>
+        <div class="form-group">
+          <label for="login-password">Password</label>
+          <input type="password" id="login-password" placeholder="••••••••" required>
+          <span class="error-msg" id="login-password-error"></span>
+        </div>
+        <button type="submit" class="btn btn-primary btn-full" id="login-btn">Sign In</button>
+        <p class="auth-switch">Don't have an account? <a href="#" id="show-signup">Create one</a></p>
+      </form>
+
+      <!-- Signup Form -->
+      <form id="signup-form" class="auth-form" novalidate>
+        <h2>Create Account</h2>
+        <div class="form-group">
+          <label for="signup-name">Full Name</label>
+          <input type="text" id="signup-name" placeholder="John Doe" required>
+          <span class="error-msg" id="signup-name-error"></span>
+        </div>
+        <div class="form-group">
+          <label for="signup-email">Email</label>
+          <input type="email" id="signup-email" placeholder="you@example.com" required>
+          <span class="error-msg" id="signup-email-error"></span>
+        </div>
+        <div class="form-group">
+          <label for="signup-password">Password</label>
+          <input type="password" id="signup-password" placeholder="Min 6 characters" required minlength="6">
+          <span class="error-msg" id="signup-password-error"></span>
+        </div>
+        <div class="form-group">
+          <label for="signup-role">Role</label>
+          <select id="signup-role" required>
+            <option value="admin">Admin</option>
+            <option value="agent">Agent</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn-primary btn-full" id="signup-btn">Create Account</button>
+        <p class="auth-switch">Already have an account? <a href="#" id="show-login">Sign in</a></p>
+      </form>
+    </div>
+  </div>
+
+  <!-- ============ MAIN APP LAYOUT ============ -->
+  <div id="app" class="app-layout hidden">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-logo">
+          <svg viewBox="0 0 40 40" width="32" height="32"><circle cx="20" cy="20" r="18" fill="url(#logoGrad2)"/><defs><linearGradient id="logoGrad2" x1="0" y1="0" x2="40" y2="40"><stop offset="0%" stop-color="#6C63FF"/><stop offset="100%" stop-color="#3B82F6"/></linearGradient></defs><path d="M14 16h12M14 20h8M14 24h10" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>
+          <span>AI Service Hub</span>
+        </div>
+      </div>
+      <nav class="sidebar-nav">
+        <a href="#" class="nav-item active" data-page="dashboard" id="nav-dashboard">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+          <span>Dashboard</span>
+        </a>
+        <a href="#" class="nav-item" data-page="tickets" id="nav-tickets">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 14l2 2 4-4"/></svg>
+          <span>Tickets</span>
+        </a>
+        <a href="#" class="nav-item" data-page="chatbot" id="nav-chatbot">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+          <span>AI Chatbot</span>
+        </a>
+        <a href="#" class="nav-item" data-page="faq" id="nav-faq">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 015.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          <span>FAQ</span>
+        </a>
+        <a href="#" class="nav-item" data-page="customers" id="nav-customers">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+          <span>Customers</span>
+        </a>
+        <a href="#" class="nav-item" data-page="feedback" id="nav-feedback">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <span>Feedback</span>
+        </a>
+        <a href="#" class="nav-item" data-page="analytics" id="nav-analytics">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          <span>Analytics</span>
+        </a>
+        <a href="#" class="nav-item" data-page="automation" id="nav-automation">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+          <span>Automation</span>
+        </a>
+        <a href="#" class="nav-item" data-page="settings" id="nav-settings">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+          <span>Settings</span>
+        </a>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="user-info" id="sidebar-user-info">
+          <div class="user-avatar" id="sidebar-avatar">A</div>
+          <div class="user-details">
+            <span class="user-name" id="sidebar-user-name">Admin</span>
+            <span class="user-role" id="sidebar-user-role">admin</span>
+          </div>
+        </div>
+        <button class="btn btn-ghost btn-sm" id="logout-btn" title="Logout">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        </button>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+      <!-- Top Bar -->
+      <header class="topbar">
+        <button class="btn btn-ghost sidebar-toggle" id="sidebar-toggle">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+        <h2 class="page-title" id="page-title">Dashboard</h2>
+        <div class="topbar-right">
+          <span class="current-time" id="current-time"></span>
+        </div>
+      </header>
+
+      <!-- ===== DASHBOARD PAGE ===== -->
+      <section id="page-dashboard" class="page active">
+        <div class="stats-grid">
+          <div class="stat-card stat-card--purple">
+            <div class="stat-icon">
+              <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/></svg>
+            </div>
+            <div class="stat-info">
+              <span class="stat-value" id="stat-total-tickets">0</span>
+              <span class="stat-label">Total Tickets</span>
+            </div>
+          </div>
+          <div class="stat-card stat-card--blue">
+            <div class="stat-icon">
+              <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+            </div>
+            <div class="stat-info">
+              <span class="stat-value" id="stat-open-tickets">0</span>
+              <span class="stat-label">Open Tickets</span>
+            </div>
+          </div>
+          <div class="stat-card stat-card--green">
+            <div class="stat-icon">
+              <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+            </div>
+            <div class="stat-info">
+              <span class="stat-value" id="stat-customers">0</span>
+              <span class="stat-label">Customers</span>
+            </div>
+          </div>
+          <div class="stat-card stat-card--amber">
+            <div class="stat-icon">
+              <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            </div>
+            <div class="stat-info">
+              <span class="stat-value" id="stat-satisfaction">0.0</span>
+              <span class="stat-label">Avg Satisfaction</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="dashboard-grid">
+          <div class="card">
+            <div class="card-header"><h3>Recent Tickets</h3></div>
+            <div class="card-body">
+              <table class="data-table">
+                <thead><tr><th>ID</th><th>Subject</th><th>Status</th><th>Priority</th></tr></thead>
+                <tbody id="dashboard-recent-tickets"><tr><td colspan="4" class="empty-row">No tickets yet</td></tr></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header"><h3>Quick Overview</h3></div>
+            <div class="card-body">
+              <canvas id="dashboard-chart" width="400" height="250"></canvas>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== TICKETS PAGE ===== -->
+      <section id="page-tickets" class="page">
+        <div class="page-actions">
+          <div class="filter-group">
+            <select id="ticket-filter-status" class="input-sm">
+              <option value="all">All Status</option>
+              <option value="open">Open</option>
+              <option value="in-progress">In Progress</option>
+              <option value="resolved">Resolved</option>
+              <option value="closed">Closed</option>
+            </select>
+            <select id="ticket-filter-priority" class="input-sm">
+              <option value="all">All Priority</option>
+              <option value="low">Low</option>
+              <option value="medium">Medium</option>
+              <option value="high">High</option>
+              <option value="urgent">Urgent</option>
+            </select>
+          </div>
+          <button class="btn btn-primary" id="btn-new-ticket">+ New Ticket</button>
+        </div>
+        <div class="card">
+          <div class="card-body table-responsive">
+            <table class="data-table" id="tickets-table">
+              <thead><tr><th>ID</th><th>Subject</th><th>Customer</th><th>Status</th><th>Priority</th><th>Created</th><th>Actions</th></tr></thead>
+              <tbody id="tickets-tbody"><tr><td colspan="7" class="empty-row">No tickets yet. Create one!</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- New/Edit Ticket Modal -->
+        <div class="modal-overlay" id="ticket-modal">
+          <div class="modal">
+            <div class="modal-header">
+              <h3 id="ticket-modal-title">New Ticket</h3>
+              <button class="btn btn-ghost btn-sm modal-close" id="ticket-modal-close">&times;</button>
+            </div>
+            <form id="ticket-form" novalidate>
+              <input type="hidden" id="ticket-edit-id">
+              <div class="form-group">
+                <label for="ticket-subject">Subject *</label>
+                <input type="text" id="ticket-subject" placeholder="Brief description of the issue" required>
+                <span class="error-msg" id="ticket-subject-error"></span>
+              </div>
+              <div class="form-group">
+                <label for="ticket-customer">Customer Name *</label>
+                <input type="text" id="ticket-customer" placeholder="Customer name" required>
+                <span class="error-msg" id="ticket-customer-error"></span>
+              </div>
+              <div class="form-group">
+                <label for="ticket-description">Description</label>
+                <textarea id="ticket-description" rows="3" placeholder="Detailed description..."></textarea>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="ticket-status">Status</label>
+                  <select id="ticket-status">
+                    <option value="open">Open</option>
+                    <option value="in-progress">In Progress</option>
+                    <option value="resolved">Resolved</option>
+                    <option value="closed">Closed</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="ticket-priority">Priority</label>
+                  <select id="ticket-priority">
+                    <option value="low">Low</option>
+                    <option value="medium" selected>Medium</option>
+                    <option value="high">High</option>
+                    <option value="urgent">Urgent</option>
+                  </select>
+                </div>
+              </div>
+              <div class="modal-footer">
+                <button type="button" class="btn btn-ghost" id="ticket-cancel">Cancel</button>
+                <button type="submit" class="btn btn-primary" id="ticket-save">Save Ticket</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== CHATBOT PAGE ===== -->
+      <section id="page-chatbot" class="page">
+        <div class="chat-container">
+          <div class="chat-messages" id="chat-messages">
+            <div class="chat-bubble bot">
+              <div class="bubble-avatar">AI</div>
+              <div class="bubble-content">
+                <p>Hello! I'm your AI assistant. How can I help you today? You can ask me about tickets, billing, account issues, or any FAQ topics.</p>
+                <span class="bubble-time">Now</span>
+              </div>
+            </div>
+          </div>
+          <form class="chat-input-area" id="chat-form">
+            <input type="text" id="chat-input" placeholder="Type your message..." autocomplete="off">
+            <button type="submit" class="btn btn-primary" id="chat-send-btn">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            </button>
+          </form>
+        </div>
+      </section>
+
+      <!-- ===== FAQ PAGE ===== -->
+      <section id="page-faq" class="page">
+        <div class="page-actions">
+          <h3>Manage FAQ Items</h3>
+          <button class="btn btn-primary" id="btn-new-faq">+ Add FAQ</button>
+        </div>
+
+        <!-- Add FAQ Modal -->
+        <div class="modal-overlay" id="faq-modal">
+          <div class="modal">
+            <div class="modal-header">
+              <h3>Add FAQ Item</h3>
+              <button class="btn btn-ghost btn-sm modal-close" id="faq-modal-close">&times;</button>
+            </div>
+            <form id="faq-form" novalidate>
+              <div class="form-group">
+                <label for="faq-question">Question *</label>
+                <input type="text" id="faq-question" placeholder="Enter the question" required>
+                <span class="error-msg" id="faq-question-error"></span>
+              </div>
+              <div class="form-group">
+                <label for="faq-answer">Answer *</label>
+                <textarea id="faq-answer" rows="3" placeholder="Enter the answer" required></textarea>
+                <span class="error-msg" id="faq-answer-error"></span>
+              </div>
+              <div class="form-group">
+                <label for="faq-keywords">Keywords (comma-separated)</label>
+                <input type="text" id="faq-keywords" placeholder="e.g., billing, payment, invoice">
+              </div>
+              <div class="modal-footer">
+                <button type="button" class="btn btn-ghost" id="faq-cancel">Cancel</button>
+                <button type="submit" class="btn btn-primary">Save FAQ</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <div class="faq-list" id="faq-list">
+          <div class="empty-state">
+            <p>No FAQ items yet. Add one to get started!</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== CUSTOMERS PAGE ===== -->
+      <section id="page-customers" class="page">
+        <div class="page-actions">
+          <div class="search-box">
+            <input type="text" id="customer-search" placeholder="Search customers..." class="input-sm">
+          </div>
+          <button class="btn btn-primary" id="btn-new-customer">+ Add Customer</button>
+        </div>
+        <div class="card">
+          <div class="card-body table-responsive">
+            <table class="data-table" id="customers-table">
+              <thead><tr><th>ID</th><th>Name</th><th>Email</th><th>Phone</th><th>Company</th><th>Actions</th></tr></thead>
+              <tbody id="customers-tbody"><tr><td colspan="6" class="empty-row">No customers yet</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Customer Modal -->
+        <div class="modal-overlay" id="customer-modal">
+          <div class="modal">
+            <div class="modal-header">
+              <h3 id="customer-modal-title">Add Customer</h3>
+              <button class="btn btn-ghost btn-sm modal-close" id="customer-modal-close">&times;</button>
+            </div>
+            <form id="customer-form" novalidate>
+              <input type="hidden" id="customer-edit-id">
+              <div class="form-group">
+                <label for="customer-name">Name *</label>
+                <input type="text" id="customer-name" placeholder="Full name" required>
+                <span class="error-msg" id="customer-name-error"></span>
+              </div>
+              <div class="form-group">
+                <label for="customer-email">Email *</label>
+                <input type="email" id="customer-email" placeholder="email@example.com" required>
+                <span class="error-msg" id="customer-email-error"></span>
+              </div>
+              <div class="form-group">
+                <label for="customer-phone">Phone</label>
+                <input type="tel" id="customer-phone" placeholder="+1 234 567 8900">
+              </div>
+              <div class="form-group">
+                <label for="customer-company">Company</label>
+                <input type="text" id="customer-company" placeholder="Company name">
+              </div>
+              <div class="modal-footer">
+                <button type="button" class="btn btn-ghost" id="customer-cancel">Cancel</button>
+                <button type="submit" class="btn btn-primary">Save Customer</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== FEEDBACK PAGE ===== -->
+      <section id="page-feedback" class="page">
+        <div class="feedback-layout">
+          <div class="card">
+            <div class="card-header"><h3>Submit Feedback</h3></div>
+            <div class="card-body">
+              <form id="feedback-form" novalidate>
+                <div class="form-group">
+                  <label for="feedback-name">Your Name *</label>
+                  <input type="text" id="feedback-name" placeholder="Your name" required>
+                  <span class="error-msg" id="feedback-name-error"></span>
+                </div>
+                <div class="form-group">
+                  <label>Rating *</label>
+                  <div class="star-rating" id="star-rating">
+                    <span class="star" data-value="1">★</span>
+                    <span class="star" data-value="2">★</span>
+                    <span class="star" data-value="3">★</span>
+                    <span class="star" data-value="4">★</span>
+                    <span class="star" data-value="5">★</span>
+                  </div>
+                  <input type="hidden" id="feedback-rating" value="0">
+                  <span class="error-msg" id="feedback-rating-error"></span>
+                </div>
+                <div class="form-group">
+                  <label for="feedback-comment">Comment</label>
+                  <textarea id="feedback-comment" rows="3" placeholder="Share your experience..."></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">Submit Feedback</button>
+              </form>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3>Satisfaction Score</h3>
+              <span class="badge badge-amber" id="avg-score-badge">0.0 / 5.0</span>
+            </div>
+            <div class="card-body">
+              <div class="satisfaction-meter">
+                <div class="meter-fill" id="satisfaction-meter-fill" style="width: 0%"></div>
+              </div>
+              <p class="meter-label"><span id="feedback-count">0</span> responses</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top: 1.5rem;">
+          <div class="card-header"><h3>Recent Feedback</h3></div>
+          <div class="card-body">
+            <div id="feedback-list" class="feedback-list">
+              <div class="empty-state"><p>No feedback yet</p></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== ANALYTICS PAGE ===== -->
+      <section id="page-analytics" class="page">
+        <div class="analytics-grid">
+          <div class="card">
+            <div class="card-header"><h3>Tickets by Status</h3></div>
+            <div class="card-body chart-container"><canvas id="chart-status" width="400" height="280"></canvas></div>
+          </div>
+          <div class="card">
+            <div class="card-header"><h3>Tickets by Priority</h3></div>
+            <div class="card-body chart-container"><canvas id="chart-priority" width="400" height="280"></canvas></div>
+          </div>
+          <div class="card full-width">
+            <div class="card-header"><h3>Monthly Ticket Trends</h3></div>
+            <div class="card-body chart-container"><canvas id="chart-trends" width="800" height="300"></canvas></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== AUTOMATION PAGE ===== -->
+      <section id="page-automation" class="page">
+        <div class="page-actions">
+          <h3>Service Automation Rules</h3>
+          <button class="btn btn-primary" id="btn-new-rule">+ Add Rule</button>
+        </div>
+
+        <!-- Automation Rule Modal -->
+        <div class="modal-overlay" id="rule-modal">
+          <div class="modal">
+            <div class="modal-header">
+              <h3>Create Automation Rule</h3>
+              <button class="btn btn-ghost btn-sm modal-close" id="rule-modal-close">&times;</button>
+            </div>
+            <form id="rule-form" novalidate>
+              <div class="form-group">
+                <label for="rule-name">Rule Name *</label>
+                <input type="text" id="rule-name" placeholder="e.g., High Priority Escalation" required>
+                <span class="error-msg" id="rule-name-error"></span>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="rule-condition-field">If Field</label>
+                  <select id="rule-condition-field">
+                    <option value="priority">Priority</option>
+                    <option value="status">Status</option>
+                    <option value="subject">Subject Contains</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="rule-condition-value">Equals / Contains *</label>
+                  <input type="text" id="rule-condition-value" placeholder="e.g., high" required>
+                  <span class="error-msg" id="rule-condition-value-error"></span>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="rule-action-field">Then Set Field</label>
+                  <select id="rule-action-field">
+                    <option value="priority">Priority</option>
+                    <option value="status">Status</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="rule-action-value">To Value *</label>
+                  <input type="text" id="rule-action-value" placeholder="e.g., urgent" required>
+                  <span class="error-msg" id="rule-action-value-error"></span>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="toggle-label">
+                  <input type="checkbox" id="rule-active" checked>
+                  <span>Rule Active</span>
+                </label>
+              </div>
+              <div class="modal-footer">
+                <button type="button" class="btn btn-ghost" id="rule-cancel">Cancel</button>
+                <button type="submit" class="btn btn-primary">Save Rule</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <div class="rules-list" id="rules-list">
+          <div class="empty-state"><p>No automation rules yet. Create one to automate your workflows!</p></div>
+        </div>
+      </section>
+
+      <!-- ===== SETTINGS PAGE ===== -->
+      <section id="page-settings" class="page">
+        <div class="settings-grid">
+          <div class="card">
+            <div class="card-header"><h3>Profile</h3></div>
+            <div class="card-body">
+              <form id="profile-form">
+                <div class="form-group">
+                  <label for="settings-name">Name</label>
+                  <input type="text" id="settings-name" placeholder="Your name">
+                </div>
+                <div class="form-group">
+                  <label for="settings-email">Email</label>
+                  <input type="email" id="settings-email" placeholder="your@email.com" disabled>
+                </div>
+                <button type="submit" class="btn btn-primary">Update Profile</button>
+              </form>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header"><h3>Appearance</h3></div>
+            <div class="card-body">
+              <div class="form-group">
+                <label class="toggle-label">
+                  <input type="checkbox" id="theme-toggle">
+                  <span>Dark Mode</span>
+                </label>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header"><h3>Data Management</h3></div>
+            <div class="card-body">
+              <p style="margin-bottom: 1rem; opacity: 0.7;">Export or reset all application data stored in your browser.</p>
+              <div class="btn-group">
+                <button class="btn btn-outline" id="btn-export-data">Export Data (JSON)</button>
+                <button class="btn btn-danger" id="btn-reset-data">Reset All Data</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
